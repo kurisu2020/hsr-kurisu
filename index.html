@@ -766,7 +766,7 @@ if(window.Tesseract)return Promise.resolve(window.Tesseract);
 if(tesseractLoading)return tesseractLoading;
 tesseractLoading=new Promise(function(resolve,reject){
 var s=document.createElement("script");
-s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+s.src="https://cdn.jsdmirror.com/npm/tesseract.js@5/dist/tesseract.min.js";
 s.onload=function(){resolve(window.Tesseract);};
 s.onerror=function(){tesseractLoading=null;reject(new Error("load"));};
 document.head.appendChild(s);});
@@ -793,6 +793,9 @@ slices.push([y,Math.min(sliceH,H-y)]);
 if(y+sliceH>=H)break;}
 setOcrProgress(0.05,"图片 "+W+"×"+H+"，分 "+slices.length+" 片识别…");
 var worker=await Tesseract.createWorker("chi_sim+eng",1,{
+workerPath:"https://cdn.jsdmirror.com/npm/tesseract.js@5/dist/worker.min.js",
+corePath:"https://cdn.jsdmirror.com/npm/tesseract.js-core@5",
+langPath:"https://cdn.jsdmirror.com/gh/naptha/tessdata@gh-pages/4.0.0",
 logger:function(m){
 if(m.status==="recognizing text"&&typeof m.progress==="number"){
 var base=window.__ocrBase||0,span=window.__ocrSpan||0;
